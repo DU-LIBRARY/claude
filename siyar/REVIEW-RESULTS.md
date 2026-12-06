@@ -15,7 +15,7 @@ At the owner's word, after the review:
 | 744 | البطال | d. 122 | d. 112 |
 | 2201 | أخو يحيى بن أبي طالب | a record of its own | removed; its heading words «أخوه:» now open the heading of al-Faḍl b. Jaʿfar |
 
-Removing record 2201 moved every later record down by one, so a link saved before this date to a record after it (`#i2202` and up) now opens the following biography. Record numbers in this file are the new ones. The fact files came from the shared artifact: make the same six changes there, or a later copy from it will undo them.
+Removing record 2201 moved every later record down by one, so a link saved before this date to a record after it (`#i2202` and up) now opens the following biography. Record numbers in this file are the new ones. The fact files come from the claude.ai artifact *Atlas of the Muḥaddithīn*; its `siyar.json` was given the same changes on the same day and is identical to the one here.
 
 ## Summary
 
