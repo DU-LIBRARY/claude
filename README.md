@@ -95,6 +95,9 @@ A second offline app at `…/siyar/`, in the same format as the Ikmāl index. It
 - Rebuild: `python3 tools/build_siyar_full.py SOURCE.mARkdown siyar/data/siyar.json siyar/data/full REPORT_DIR`,
   then `python3 tools/verify_siyar_text.py SOURCE.mARkdown siyar/data/full` (checks every entry is verbatim).
 - `siyar/REVIEW.md` lists flagged matches and places where a fact file and the text may disagree. Nothing was changed.
+- `siyar/REVIEW-RESULTS.md` (6 Dec 2026) is the result of going through that list: 166 of the 188 death-year flags are false alarms,
+  10 have a year al-Dhahabī does not give, 12 disagree with the entry (9 to decide, 3 misprints in the text), and record 2201 is not a separate person.
+  The suggested changes to `siyar.json` are not applied yet.
 - Sentences the source splits at printed page breaks are re-joined into one paragraph (the page tag stays inline);
   the build does this, and `python3 tools/reflow_siyar_text.py siyar/data/full` applies it to existing files.
   Only line breaks change, so the verbatim check still holds.
