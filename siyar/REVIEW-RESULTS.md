@@ -1,6 +1,21 @@
 # Siyar: results of the review (6 December 2026)
 
-Every item listed in `REVIEW.md` has been read against al-Dhahabī's full entry. **Nothing in `siyar.json` or the text was changed.** The 188 death-year flags were read by four reviewers (Claude Opus), each checking the entry itself; the 12 disagreements, the 12 first marked as having no date (two of which turned out to be dated in the following entry), the 5 flagged matches and the classification note were then re-read by the main session.
+Every item listed in `REVIEW.md` has been read against al-Dhahabī's full entry. The review itself changed nothing; the changes you then approved are listed under "Applied" just below. The 188 death-year flags were read by four reviewers (Claude Opus), each checking the entry itself; the 12 disagreements, the 12 first marked as having no date (two of which turned out to be dated in the following entry), the 5 flagged matches and the classification note were then re-read by the main session.
+
+## Applied (6 December 2026)
+
+At the owner's word, after the review:
+
+| Record | Name | Was | Now |
+|---|---|---|---|
+| 55 | العلاء بن الحضرمي | d. 14 | d. 21 |
+| 241 | يعلى بن أمية | d. 37, died at Ṣiffīn | d. c. 60, place of death cleared |
+| 440 | ابن الأشعث | d. 85 | d. 84 |
+| 487 | محمد بن سعد بن أبي وقاص | d. 83 | d. 82 |
+| 744 | البطال | d. 122 | d. 112 |
+| 2201 | أخو يحيى بن أبي طالب | a record of its own | removed; its heading words «أخوه:» now open the heading of al-Faḍl b. Jaʿfar |
+
+Removing record 2201 moved every later record down by one, so a link saved before this date to a record after it (`#i2202` and up) now opens the following biography. Record numbers in this file are the new ones. The fact files came from the shared artifact: make the same six changes there, or a later copy from it will undo them.
 
 ## Summary
 
@@ -29,8 +44,8 @@ So 166 of the 188 are false alarms, 10 have a year that al-Dhahabī does not giv
 | 487 | محمد بن سعد بن أبي وقاص مالك الزهري | 4:348 · no. 121 | d. 83 | 82 (after Dayr al-Jamājim)<br><span dir="rtl">وكان مصرعه في سنة اثنتين وثمانين.</span> | **Change to d. 82** | al-Dhahabī states 82, after Dayr al-Jamājim. 83 is the other dating of that battle. |
 | 522 | جميل بن عبد الله بن معمر أبو عمرو العذري | 4:385 · no. 156 | d. 82 | lived to about 100<br><span dir="rtl">بقي إلى حدود سنة مائة، وكان معه في زمانه:</span> | **Change to d. c. 100, or note both** | al-Dhahabī says he lived to about 100. 82 is the date in Ibn Khallikān and most reference works. |
 | 744 | البطال أبو محمد عبد الله | 5:268 · no. 131 | d. 122 | 112 (hundreds omitted), or 113<br><span dir="rtl">قتل: سنة اثنتي عشرة.</span> | **Change to d. 112 (or 113), or note both** | al-Dhahabī gives 112, then 113 with «قيل». 122 is al-Ṭabarī's date and is not in the entry. |
-| 3001 | القرمطي أبو طاهر سليمان بن حسن | 15:320 · no. 159 | d. 332 | 302 (literally; almost certainly a slip for 332)<br><span dir="rtl">قلت: ثم هلك بالجدري - لا رحمه الله - في رمضان سنة اثنتين وثلاث مائة بهجر كهلا.</span> | **Leave** | The text's 302 is a dropped word: the same entry has him sacking Makkah in 317. 332 is right. |
-| 5618 | الحسن ابن الزبيدي أبو علي الحسن بن المبارك | 22:315 · no. 192 | d. 629 | 609 (literally; probably a slip for 629)<br><span dir="rtl">قلت: توفي في سلخ ربيع الأول، سنة تسع وست مائة.</span> | **Leave** | The text's 609 is a dropped «وعشرين»: he was born 543, is placed among those who died in 629, and 629 is his known date. The fact file is right. |
+| 3000 | القرمطي أبو طاهر سليمان بن حسن | 15:320 · no. 159 | d. 332 | 302 (literally; almost certainly a slip for 332)<br><span dir="rtl">قلت: ثم هلك بالجدري - لا رحمه الله - في رمضان سنة اثنتين وثلاث مائة بهجر كهلا.</span> | **Leave** | The text's 302 is a dropped word: the same entry has him sacking Makkah in 317. 332 is right. |
+| 5617 | الحسن ابن الزبيدي أبو علي الحسن بن المبارك | 22:315 · no. 192 | d. 629 | 609 (literally; probably a slip for 629)<br><span dir="rtl">قلت: توفي في سلخ ربيع الأول، سنة تسع وست مائة.</span> | **Leave** | The text's 609 is a dropped «وعشرين»: he was born 543, is placed among those who died in 629, and 629 is his known date. The fact file is right. |
 
 The dates described as found "elsewhere" are from general knowledge of the sources, not checked against a printed copy in this review.
 
@@ -49,7 +64,7 @@ The fact-file year is not from the Siyar. Nothing looks wrong with these years; 
 | 836 | جهم بن صفوان أبو محرز الراسبي مولاهم | 6:26 · no. 8 | d. 128 | Killed by Salm b. Ahwaz, but no year or datable event is given. |
 | 848 | أبو أمية عبد الكريم بن أبي المخارق | 6:83 · no. 19 | d. 127 | Only says he died the same year as al-Jazari; no year in this entry (outside knowledge: al-Jazari d. 127). |
 | 1244 | هشيم بن بشير بن أبي خازم أبو معاوية السلمي | 8:287 · no. 76 | 104–183 | The birth year 104 matches, but the entry gives no death date (the 'مات من سنته' line refers to al-Zuhri, not Hushaym). |
-| 2404 | ابن أبي الدنيا عبد الله بن محمد بن عبيد | 13:397 · no. 192 | 208–281 | Entry gives birth (208) and a list of his books but no death date or datable event. |
+| 2403 | ابن أبي الدنيا عبد الله بن محمد بن عبيد | 13:397 · no. 192 | 208–281 | Entry gives birth (208) and a list of his books but no death date or datable event. |
 
 ## 3. Matches flagged for a check (5)
 
@@ -58,7 +73,7 @@ The fact-file year is not from the Siyar. Nothing looks wrong with these years; 
 | 494 إسماعيل بن سعد | Correct. Heading only («وإخوتهم: إسماعيل»), no text; follows his brother ʿUmayr (no. 127). |
 | 495 يحيى بن سعد | Correct. Heading only («ويحيى»), no text. |
 | 552 زيد بن الحسن | Correct. «أخوه» is the brother of al-Ḥasan b. al-Ḥasan (no. 185), the entry before. |
-| 2201 أخو يحيى بن أبي طالب | **Not a separate person.** «243 - أخوه:» at 12:620 is only the lead-in to the next heading, «243 - الفضل بن جعفر» (record 2202, d. 252), the brother of Yaḥyā b. Abī Ṭālib. Record 2201 has no name, no text and a death date («d. c. 271») that nothing in the text supports. Suggested: remove record 2201, or merge it into 2202. |
+| (old 2201) أخو يحيى بن أبي طالب | **Not a separate person.** «243 - أخوه:» at 12:620 is only the lead-in to the next heading, «243 - الفضل بن جعفر» (now record 2201, d. 252), the brother of Yaḥyā b. Abī Ṭālib. Record 2201 has no name, no text and a death date («d. c. 271») that nothing in the text supports. Removed. |
 | 5714 يوسف البرزالي | Correct. «يوسف» is the son named at the end of his father's entry (no. 37); died 643 aged 23. |
 
 ## 4. Classification: al-Najāshī (record 89)
@@ -145,9 +160,9 @@ The fact file's Ṣaḥābah field and «raḍiyallāhu ʿanhu» agree with al-D
 | 1856 | سالم بن حامد | d. 233 | بضع وثلاثين ومائتين (231-239) | <span dir="rtl">فقتلوه بباب دار الإمارة، يوم جمعة، سنة بضع وثلاثين ومائتين.</span> | Entry gives only 'some years past 230'; 233 falls inside. |
 | 1935 | ابن أخي الإمام عبد الرحمن بن عبيد الله الأسدي | d. 243 | بضع وأربعين ومائتين (241-249) | <span dir="rtl">قلت: مات سنة بضع وأربعين ومائتين.</span> | Only 'some years past 240'; 243 falls inside. |
 | 1955 | أحمد بن أبي سريج عمر بن الصباح الرازي | d. 243 | بضع وأربعين ومائتين (241-249) | <span dir="rtl">قلت: توفي سنة بضع وأربعين ومائتين، وكان من أبناء الثمانين.</span> | Only 'some years past 240'; 243 falls inside. |
-| 3735 | ابن فورك أبو بكر محمد بن الحسن الأصبهاني | d. 406 | one year after al-Hakim | <span dir="rtl">قلت: وقد روى عنه: الحاكم حديثا، وتوفي قبله بسنة واحدة.</span> | Dated only relative to al-Hakim (who 'died a year before him'); with al-Hakim's death in 405 (outside knowledge) this gives 406; no year in the text. |
-| 3932 | مسعود بن محمد السلطان شهاب الدولة | d. 433 | after winter 432 | <span dir="rtl">وشرع في ذلك في سنة اثنتين وثلاثين في الشتاء لفرط برد غرنة</span> | He set out in winter 432, was deposed and then killed; the year of killing is not stated, 433 is compatible. |
-| 4373 | نافلة الإسماعيلي أبو القاسم إسماعيل بن مسعدة | 407–477 | born 407, died aged 70 | <span dir="rtl">ومات بجرجان وله سبعون سنة.</span> | Born 407 and died aged 70, so about 477; no year stated. |
+| 3734 | ابن فورك أبو بكر محمد بن الحسن الأصبهاني | d. 406 | one year after al-Hakim | <span dir="rtl">قلت: وقد روى عنه: الحاكم حديثا، وتوفي قبله بسنة واحدة.</span> | Dated only relative to al-Hakim (who 'died a year before him'); with al-Hakim's death in 405 (outside knowledge) this gives 406; no year in the text. |
+| 3931 | مسعود بن محمد السلطان شهاب الدولة | d. 433 | after winter 432 | <span dir="rtl">وشرع في ذلك في سنة اثنتين وثلاثين في الشتاء لفرط برد غرنة</span> | He set out in winter 432, was deposed and then killed; the year of killing is not stated, 433 is compatible. |
+| 4372 | نافلة الإسماعيلي أبو القاسم إسماعيل بن مسعدة | 407–477 | born 407, died aged 70 | <span dir="rtl">ومات بجرجان وله سبعون سنة.</span> | Born 407 and died aged 70, so about 477; no year stated. |
 
 ### supported-other (50)
 
@@ -172,37 +187,37 @@ The fact file's Ṣaḥābah field and «raḍiyallāhu ʿanhu» agree with al-D
 | 1987 | رجاء بن مرجى بن رافع المروزي | d. 249 | 249 | <span dir="rtl">فيها مات رجاء -يعني: سنة ت?سع وأربعين ومائتين-.</span> | Year is 249 but the word تسع is garbled ('ت?سع') in the text; also 'سنة تسع' (omitted tens/hundreds) from al-Bukhari. |
 | 2061 | المازني أبو عثمان بكر بن محمد بن عدي | d. 248 | 247 or 248 | <span dir="rtl">مات المازني: سنة سبع - أو ثمان - وأربعين ومائتين.</span> | Two-option wording with dashes; 248 is the second option, no preference stated. |
 | 2167 | المهتدي بالله بن الواثق بن المعتصم العباسي | d. 256 | Rajab 256 | <span dir="rtl">وقيل: بل ألف، في رجب، سنة ست، ثم أصبحوا على الحرب، فركب المهتدي...</span> | Accession dated Rajab 255, then the fighting that ended in his killing in Rajab 'سنة ست' (omitted tens/hundreds = 256). |
-| 2286 | القنطري أبو الحسن علي بن داود بن يزيد (ق (2)) | d. 272 | 272 | <span dir="rtl">توفي: سنة اثنتين - أيضا - وسبعين ومائتين.</span> | Year 272 split by the inserted word 'أيضا'. |
-| 2287 | الوراق البغدادي عيسى بن جعفر | d. 272 | 272 (same year as previous entry) | <span dir="rtl">توفي: سنة اثنتين أيضا.</span> | 'Two, also' refers back to the previous entry's 272 (no. 74 = item 2286). |
-| 2380 | ابن برة إبراهيم بن محمد بن برة الصنعاني | d. 286 | 286 (same year as previous entry) | <span dir="rtl">توفي أيضا: في سنة ست (2) ، باليمن.</span> | 'Six, also' with omitted tens/hundreds; item 2440 lists Ibn Barra among those who died in 286. |
-| 2381 | الشبامي إبراهيم بن محمد بن عبد الله بن سويد | 190–286 | 286 | <span dir="rtl">توفي سنة ست أيضا.</span> | Omitted tens/hundreds; item 2440 lists Ibrahim b. Suwayd among the deaths of 286. |
-| 2440 | أبو عبد الله محمد بن عبد السلام بن بشار النيسابوري | d. 286 | Ramadan 286 | <span dir="rtl">توفي محمد بن عبد السلام: في رمضان سنة ست أيضا وثمانين ومائتين</span> | Year 286 split by the inserted word 'أيضا'. |
-| 2442 | المعتضد بالله أحمد بن الموفق بالله الخليفة | 242–289 | Rabi II, 289 (derived) | <span dir="rtl">وكانت خلافة المعتضد تسع سنين، وتسعة أشهر وأياما، ودفن في دار الرخام.</span> | Year not spelled out: accession Rajab 279 + reign 9 years 9 months = death in Rabi II 289 ('فمات في الشهر'), after the annal for 287. |
-| 2445 | البحتري أبو عبادة الوليد بن عبيد | d. 284 | 283 or 284 | <span dir="rtl">مات بمنبج (1) ، وقيل: بحلب، سنة ثلاث، أو أربع وثمانين ومائتين (2) .</span> | Two-option wording; 284 is the second option, no preference stated. |
-| 2549 | أبو القاسم الجنيد بن محمد بن الجنيد النهاوندي | 223–298 | 298, stated at the end of the next entry | <span dir="rtl">وقد مر موت الجنيد في سنة ثمان وتسعين (1) .</span> | al-Dhahabī breaks off al-Junayd's entry for al-Nūrī (no. 35) and gives al-Junayd's death and funeral at the end of that entry, rejecting 297. |
-| 2851 | أخو زبير الحافظ سعيد بن محمد بن أحمد البغدادي | d. 321 | 321 | <span dir="rtl">توفي بعد العشرين وثلاث مائة، سنة إحدى.</span> | Split wording 'after 320, the year one' = 321. |
-| 2862 | ابن الشرقي أحمد بن محمد بن الحسن النيسابوري | d. 325 | 325, stated at the end of the next entry | <span dir="rtl">ومات أبو حامد في شهر رمضان سنة خمس وعشرين وثلاث مائة.</span> | The entry breaks off for his brother (no. 22); Abū Ḥāmid's death year is given at the end of the brother's entry. |
-| 2941 | الرازي أبو بكر أحمد بن علي بن الحسين | d. 315 | 315 | <span dir="rtl">ومات بالطابران (3) سنة خمس عشرة وثلاث مائة.</span> | The year is written out literally; the script probably missed the 'ثلاث مائة' spelling (the 293 date in the entry is his father's). |
-| 2946 | الإصطخري أبو سعيد الحسن بن أحمد بن يزيد | d. 328 | 328 (typo) | <span dir="rtl">مات الإصطخري في جمادى الآخرة، سنة ثمان وعشرين وثلاث ومائة</span> | Printed 'وثلاث ومائة' is a slip for 'وثلاث مائة' = 328. |
-| 2950 | محمد بن مخلد بن حفص أبو عبد الله الدوري | 233–331 | 331 (typo) | <span dir="rtl">قلت: توفي في شهر جمادى الآخرة، سنة إحدى وثلاثية وثلاث مائة وله ثمان وتسعون سنة.</span> | 'وثلاثية' is a slip for 'وثلاثين'; born 233 + 98 years = 331 confirms. |
-| 3299 | الشهيد محمد بن أحمد بن سهل الرملي | d. 363 | 363 | <span dir="rtl">وقتل النابلسي سنة ثلاث.</span> | Omitted tens/hundreds ('year three') in a 360s entry. |
-| 3348 | ابن بقية أبو الطاهر محمد بن محمد العراقي | d. 367 | Shawwal 367 | <span dir="rtl">وصلب عند البيمارستان العضدي في شوال من سنة سبع.</span> | 'Year seven' following 'آخر سنة ست وستين' = 367. |
-| 3835 | ابن أبي الشوارب أحمد بن محمد بن عبد الله | d. 417 | Shawwal 417 | <span dir="rtl">ومات: في شوال سنةسبع عشرة وأربع مائة وله ثمان وثمانون سنة (2) .</span> | Missing space in 'سنةسبع' made the script miss it. |
-| 4048 | ابن فدويه أبو الحسن محمد بن إسحاق الكوفي | d. 445 | 445 | <span dir="rtl">توفي: سنة خمس (1) ، مع العلوي.</span> | Omitted tens/hundreds and 'with the Alawi' (previous entry, d. Rabi I 445). |
-| 4463 | تاج الملك أبو الغنائم مرزبان بن خسرو بن دارست | d. 486 | Muharram 486 | <span dir="rtl">فقتلوه في المحرم، سنة ست (1) ، وكانت أيامه أربعة أشهر</span> | Omitted tens/hundreds; came after Nizam al-Mulk's killing (485). |
-| 4590 | الأبيوردي أبو القاسم الفضل بن محمد العطار | d. 518 | 517 + one year | <span dir="rtl">سمع الكتاب منه أبو سعد الصفار في سنة سبع عشرة وخمس مائة، وتوفي بعد عام بنيسابور.</span> | Relative wording: died a year after 517. |
-| 4617 | شجاع بن فارس بن حسين بن فارس بن حسين بن غريب بن بشير | 430–507 | 507 | <span dir="rtl">ومات في ثالث جمادى الأولى، سنة سبع وخمس مائة</span> | Year written out literally ('وخمس مائة' spelling); script missed it. |
-| 4835 | الشاطبي أبو محمد عبد الله بن علي بن أحمد | 443–533 | 533 or 532 | <span dir="rtl">مات: في صفر، سنة ثلاث - أو اثنتين - وثلاثين وخمس مائة، وعاش تسعين عاما.</span> | Two-option wording with dashes; 533 is the first option and matches born 443 + 90 years. |
-| 5021 | الجواد محمد بن علي بن أبي منصور الأصبهاني | d. 559 | 559 | <span dir="rtl">فسجنه في سنة 558، فمات مضيقا عليه، في سنة تسع</span> | Omitted tens/hundreds ('year nine') after 558. |
-| 5324 | ابن رشد الحفيد محمد بن أحمد بن محمد القرطبي | 520–595 | late 594, or Safar / Rabi I 595 | <span dir="rtl">وقيل: ربيع الأول (2) ، سنة خمس.</span> | Reports give late 594 (Ibn Hamawayh) and Safar or Rabi I '[59]5'; 595 stated with omitted hundreds, no preference. |
-| 5350 | الكراني أبو عبد الله محمد بن أبي زيد بن أبي نصر | 497–597 | Shawwal 597 | <span dir="rtl">مات: في ثالث شوال، سنة سبع.</span> | Omitted tens/hundreds; born 497 and lived 100 years confirms 597. |
-| 5798 | الملك المحسن أبو العباس أحمد بن يوسف بن أيوب | d. 634 | Muharram 634 | <span dir="rtl">مات: في المحرم، سنة أربع.</span> | Omitted tens/hundreds ('year four') in a 630s tabaqa. |
-| 5810 | النسابة محمد بن أحمد بن محمد ابن عساكر الدمشقي | d. 643 | 643 (same year as previous entry) | <span dir="rtl">مات: في جمادى الأولى (2) ، سنة ثلاث أيضا.</span> | 'Three, also' refers back to the previous entry's 643. |
-| 5811 | ابن أبي جعفر محمد بن أحمد بن علي القرطبي | 575–643 | Jumada I 643 | <span dir="rtl">مات: في جمادى الأولى، سنة ثلاث، وحمل على الرؤوس، ودفن بقاسيون.</span> | Omitted tens/hundreds ('year three') in the 640s tabaqa. |
-| 5905 | فضل الله بن عبد الرزاق بن عبد القادر الجيلي | 573–656 | Safar 656 | <span dir="rtl">توفي: في صفر، سنة ست (2) .</span> | Omitted tens/hundreds; also 'نيف وخمسين وست مائة' given just before. |
-| 5919 | غازية بنت السلطان الكامل | d. 655 | days before her sister (Dhu al-Qada 655) | <span dir="rtl">وماتت أختها قبلها بأيام صاحبة حماة:</span> | Her own entry is only 'وماتت:'; the date is in the line introducing her at the end of the previous entry: days before her sister, who died Dhu al-Qada 655. |
-| 5920 | الخاتون أختهما | d. 655 | same week as her sisters (655) | <span dir="rtl">والدة الملك الكامل محمد ابن الملك السعيد عبد الملك بدمشق، في الأسبوع</span> | Died 'in the week' of her sisters' deaths (Dhu al-Qada 655, previous entries); no year spelled out. |
-| 5925 | لاحق أبو الكرم لاحق بن عبد المنعم | d. 658 | 658 (typo) | <span dir="rtl">مات: في جمادى (3) الآخرة، سنة ثمان وخمسين وست ومائة</span> | Printed 'وست ومائة' is a slip for 'وست مائة' = 658. |
+| 2285 | القنطري أبو الحسن علي بن داود بن يزيد (ق (2)) | d. 272 | 272 | <span dir="rtl">توفي: سنة اثنتين - أيضا - وسبعين ومائتين.</span> | Year 272 split by the inserted word 'أيضا'. |
+| 2286 | الوراق البغدادي عيسى بن جعفر | d. 272 | 272 (same year as previous entry) | <span dir="rtl">توفي: سنة اثنتين أيضا.</span> | 'Two, also' refers back to the previous entry's 272 (no. 74 = item 2286). |
+| 2379 | ابن برة إبراهيم بن محمد بن برة الصنعاني | d. 286 | 286 (same year as previous entry) | <span dir="rtl">توفي أيضا: في سنة ست (2) ، باليمن.</span> | 'Six, also' with omitted tens/hundreds; item 2440 lists Ibn Barra among those who died in 286. |
+| 2380 | الشبامي إبراهيم بن محمد بن عبد الله بن سويد | 190–286 | 286 | <span dir="rtl">توفي سنة ست أيضا.</span> | Omitted tens/hundreds; item 2440 lists Ibrahim b. Suwayd among the deaths of 286. |
+| 2439 | أبو عبد الله محمد بن عبد السلام بن بشار النيسابوري | d. 286 | Ramadan 286 | <span dir="rtl">توفي محمد بن عبد السلام: في رمضان سنة ست أيضا وثمانين ومائتين</span> | Year 286 split by the inserted word 'أيضا'. |
+| 2441 | المعتضد بالله أحمد بن الموفق بالله الخليفة | 242–289 | Rabi II, 289 (derived) | <span dir="rtl">وكانت خلافة المعتضد تسع سنين، وتسعة أشهر وأياما، ودفن في دار الرخام.</span> | Year not spelled out: accession Rajab 279 + reign 9 years 9 months = death in Rabi II 289 ('فمات في الشهر'), after the annal for 287. |
+| 2444 | البحتري أبو عبادة الوليد بن عبيد | d. 284 | 283 or 284 | <span dir="rtl">مات بمنبج (1) ، وقيل: بحلب، سنة ثلاث، أو أربع وثمانين ومائتين (2) .</span> | Two-option wording; 284 is the second option, no preference stated. |
+| 2548 | أبو القاسم الجنيد بن محمد بن الجنيد النهاوندي | 223–298 | 298, stated at the end of the next entry | <span dir="rtl">وقد مر موت الجنيد في سنة ثمان وتسعين (1) .</span> | al-Dhahabī breaks off al-Junayd's entry for al-Nūrī (no. 35) and gives al-Junayd's death and funeral at the end of that entry, rejecting 297. |
+| 2850 | أخو زبير الحافظ سعيد بن محمد بن أحمد البغدادي | d. 321 | 321 | <span dir="rtl">توفي بعد العشرين وثلاث مائة، سنة إحدى.</span> | Split wording 'after 320, the year one' = 321. |
+| 2861 | ابن الشرقي أحمد بن محمد بن الحسن النيسابوري | d. 325 | 325, stated at the end of the next entry | <span dir="rtl">ومات أبو حامد في شهر رمضان سنة خمس وعشرين وثلاث مائة.</span> | The entry breaks off for his brother (no. 22); Abū Ḥāmid's death year is given at the end of the brother's entry. |
+| 2940 | الرازي أبو بكر أحمد بن علي بن الحسين | d. 315 | 315 | <span dir="rtl">ومات بالطابران (3) سنة خمس عشرة وثلاث مائة.</span> | The year is written out literally; the script probably missed the 'ثلاث مائة' spelling (the 293 date in the entry is his father's). |
+| 2945 | الإصطخري أبو سعيد الحسن بن أحمد بن يزيد | d. 328 | 328 (typo) | <span dir="rtl">مات الإصطخري في جمادى الآخرة، سنة ثمان وعشرين وثلاث ومائة</span> | Printed 'وثلاث ومائة' is a slip for 'وثلاث مائة' = 328. |
+| 2949 | محمد بن مخلد بن حفص أبو عبد الله الدوري | 233–331 | 331 (typo) | <span dir="rtl">قلت: توفي في شهر جمادى الآخرة، سنة إحدى وثلاثية وثلاث مائة وله ثمان وتسعون سنة.</span> | 'وثلاثية' is a slip for 'وثلاثين'; born 233 + 98 years = 331 confirms. |
+| 3298 | الشهيد محمد بن أحمد بن سهل الرملي | d. 363 | 363 | <span dir="rtl">وقتل النابلسي سنة ثلاث.</span> | Omitted tens/hundreds ('year three') in a 360s entry. |
+| 3347 | ابن بقية أبو الطاهر محمد بن محمد العراقي | d. 367 | Shawwal 367 | <span dir="rtl">وصلب عند البيمارستان العضدي في شوال من سنة سبع.</span> | 'Year seven' following 'آخر سنة ست وستين' = 367. |
+| 3834 | ابن أبي الشوارب أحمد بن محمد بن عبد الله | d. 417 | Shawwal 417 | <span dir="rtl">ومات: في شوال سنةسبع عشرة وأربع مائة وله ثمان وثمانون سنة (2) .</span> | Missing space in 'سنةسبع' made the script miss it. |
+| 4047 | ابن فدويه أبو الحسن محمد بن إسحاق الكوفي | d. 445 | 445 | <span dir="rtl">توفي: سنة خمس (1) ، مع العلوي.</span> | Omitted tens/hundreds and 'with the Alawi' (previous entry, d. Rabi I 445). |
+| 4462 | تاج الملك أبو الغنائم مرزبان بن خسرو بن دارست | d. 486 | Muharram 486 | <span dir="rtl">فقتلوه في المحرم، سنة ست (1) ، وكانت أيامه أربعة أشهر</span> | Omitted tens/hundreds; came after Nizam al-Mulk's killing (485). |
+| 4589 | الأبيوردي أبو القاسم الفضل بن محمد العطار | d. 518 | 517 + one year | <span dir="rtl">سمع الكتاب منه أبو سعد الصفار في سنة سبع عشرة وخمس مائة، وتوفي بعد عام بنيسابور.</span> | Relative wording: died a year after 517. |
+| 4616 | شجاع بن فارس بن حسين بن فارس بن حسين بن غريب بن بشير | 430–507 | 507 | <span dir="rtl">ومات في ثالث جمادى الأولى، سنة سبع وخمس مائة</span> | Year written out literally ('وخمس مائة' spelling); script missed it. |
+| 4834 | الشاطبي أبو محمد عبد الله بن علي بن أحمد | 443–533 | 533 or 532 | <span dir="rtl">مات: في صفر، سنة ثلاث - أو اثنتين - وثلاثين وخمس مائة، وعاش تسعين عاما.</span> | Two-option wording with dashes; 533 is the first option and matches born 443 + 90 years. |
+| 5020 | الجواد محمد بن علي بن أبي منصور الأصبهاني | d. 559 | 559 | <span dir="rtl">فسجنه في سنة 558، فمات مضيقا عليه، في سنة تسع</span> | Omitted tens/hundreds ('year nine') after 558. |
+| 5323 | ابن رشد الحفيد محمد بن أحمد بن محمد القرطبي | 520–595 | late 594, or Safar / Rabi I 595 | <span dir="rtl">وقيل: ربيع الأول (2) ، سنة خمس.</span> | Reports give late 594 (Ibn Hamawayh) and Safar or Rabi I '[59]5'; 595 stated with omitted hundreds, no preference. |
+| 5349 | الكراني أبو عبد الله محمد بن أبي زيد بن أبي نصر | 497–597 | Shawwal 597 | <span dir="rtl">مات: في ثالث شوال، سنة سبع.</span> | Omitted tens/hundreds; born 497 and lived 100 years confirms 597. |
+| 5797 | الملك المحسن أبو العباس أحمد بن يوسف بن أيوب | d. 634 | Muharram 634 | <span dir="rtl">مات: في المحرم، سنة أربع.</span> | Omitted tens/hundreds ('year four') in a 630s tabaqa. |
+| 5809 | النسابة محمد بن أحمد بن محمد ابن عساكر الدمشقي | d. 643 | 643 (same year as previous entry) | <span dir="rtl">مات: في جمادى الأولى (2) ، سنة ثلاث أيضا.</span> | 'Three, also' refers back to the previous entry's 643. |
+| 5810 | ابن أبي جعفر محمد بن أحمد بن علي القرطبي | 575–643 | Jumada I 643 | <span dir="rtl">مات: في جمادى الأولى، سنة ثلاث، وحمل على الرؤوس، ودفن بقاسيون.</span> | Omitted tens/hundreds ('year three') in the 640s tabaqa. |
+| 5904 | فضل الله بن عبد الرزاق بن عبد القادر الجيلي | 573–656 | Safar 656 | <span dir="rtl">توفي: في صفر، سنة ست (2) .</span> | Omitted tens/hundreds; also 'نيف وخمسين وست مائة' given just before. |
+| 5918 | غازية بنت السلطان الكامل | d. 655 | days before her sister (Dhu al-Qada 655) | <span dir="rtl">وماتت أختها قبلها بأيام صاحبة حماة:</span> | Her own entry is only 'وماتت:'; the date is in the line introducing her at the end of the previous entry: days before her sister, who died Dhu al-Qada 655. |
+| 5919 | الخاتون أختهما | d. 655 | same week as her sisters (655) | <span dir="rtl">والدة الملك الكامل محمد ابن الملك السعيد عبد الملك بدمشق، في الأسبوع</span> | Died 'in the week' of her sisters' deaths (Dhu al-Qada 655, previous entries); no year spelled out. |
+| 5924 | لاحق أبو الكرم لاحق بن عبد المنعم | d. 658 | 658 (typo) | <span dir="rtl">مات: في جمادى (3) الآخرة، سنة ثمان وخمسين وست ومائة</span> | Printed 'وست ومائة' is a slip for 'وست مائة' = 658. |
 
 ### supported-event (39)
 
@@ -244,6 +259,6 @@ The fact file's Ṣaḥābah field and «raḍiyallāhu ʿanhu» agree with al-D
 | 490 | عمرو بن سعد بن أبي وقاص الزهري | d. 63 | Ḥarrah (63) | <span dir="rtl">قتل يوم الحرة.</span> | Killed at al-Ḥarrah = 63. |
 | 493 | عمير بن سعد بن أبي وقاص الزهري | d. 63 | Ḥarrah (63) | <span dir="rtl">قتل أيضا يوم الحرة.</span> | Killed at al-Ḥarrah = 63. |
 | 511 | محمد بن طلحة الملقب بالسجاد | d. 36 | Jamal (36) | <span dir="rtl">ولد: في حياة النبي -صلى الله عليه وسلم- قتل شابا يوم الجمل (2) ، لم يزل به أبوه حتى سار معه.</span> | Killed at the Camel = 36. |
-| 5937 | ابن العلقمي محمد بن محمد بن علي البغدادي | d. 656 | 3 months after the sack of Baghdad (656) | <span dir="rtl">وعاش ابن العلقمي بعد الكائنة ثلاثة أشهر، وهلك (2) .</span> | Died three months after the fall of Baghdad (Safar 656). |
-| 5940 | الدويدار مجاهد الدين أيبك الدويدار الصغير | d. 656 | killed with the caliph al-Mustasim (656) | <span dir="rtl">إن الخليفة قتل معه عدة من أعمامه وأولاده وابن الجوزي ومجاهد الدين الدويدار</span> | Killed with al-Mustasim at the fall of Baghdad (656). |
-| 5943 | الصاحب شرف الدين عبد الله بن يوسف | d. 656 | killed by Hulagu after the sack of Baghdad (656) | <span dir="rtl">فأعلم هولاكو بنصيحة شرف الدين لأهل خورستان، فقتله بأسد آباذ.</span> | Killed by Hulagu after he left the ruined Baghdad (656). |
+| 5936 | ابن العلقمي محمد بن محمد بن علي البغدادي | d. 656 | 3 months after the sack of Baghdad (656) | <span dir="rtl">وعاش ابن العلقمي بعد الكائنة ثلاثة أشهر، وهلك (2) .</span> | Died three months after the fall of Baghdad (Safar 656). |
+| 5939 | الدويدار مجاهد الدين أيبك الدويدار الصغير | d. 656 | killed with the caliph al-Mustasim (656) | <span dir="rtl">إن الخليفة قتل معه عدة من أعمامه وأولاده وابن الجوزي ومجاهد الدين الدويدار</span> | Killed with al-Mustasim at the fall of Baghdad (656). |
+| 5942 | الصاحب شرف الدين عبد الله بن يوسف | d. 656 | killed by Hulagu after the sack of Baghdad (656) | <span dir="rtl">فأعلم هولاكو بنصيحة شرف الدين لأهل خورستان، فقتله بأسد آباذ.</span> | Killed by Hulagu after he left the ruined Baghdad (656). |

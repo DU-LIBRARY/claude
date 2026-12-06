@@ -105,6 +105,17 @@ for bi, b in enumerate(blocks):
         b['star'] = bool(m and m.group(1))
         b['hclean'] = h
 
+# A heading that is only a lead-in ("243 - أخوه:") and has no text of its own introduces the next heading,
+# which carries the same number. It is not a separate biography: fold it into that entry's heading.
+folded = []
+for bi in range(len(blocks) - 1):
+    b, nx = blocks[bi], blocks[bi + 1]
+    if b['kind'] == 'entry' and nx['kind'] == 'entry' and not b['text'] and b['no'] and b['no'] == nx['no'] \
+            and b['vol'] == nx['vol'] and re.search(r':\s*(⟦\d+:\d+⟧)?\s*$', b['hclean']):
+        nx['hclean'] = b['hclean'] + ' ' + NUM.sub('', nx['hclean'], count=1).strip()
+        folded.append(bi)
+        print('folded lead-in heading into the next entry:', nx['hclean'])
+blocks = [b for bi, b in enumerate(blocks) if bi not in folded]
 entries = [b for b in blocks if b['kind'] == 'entry']
 print('blocks:', len(blocks), 'numbered entries:', len(entries),
       'sirah:', sum(b['kind'] == 'sirah' for b in blocks), 'khulafa:', sum(b['kind'] == 'khalifa' for b in blocks))
