@@ -3,8 +3,8 @@
    separate cache, served cache-first; on an update the stored volumes are carried over (the Arabic
    text never changes with the app shell). Bump TEXT_REV when the volume files themselves change:
    stored volumes are then carried over only from caches of the same text revision. */
-const VERSION = 'v1.0.2';
-const TEXT_REV = 't2';
+const VERSION = 'v1.0.3';
+const TEXT_REV = 't3';
 const SHELL = 'siyar-' + VERSION;
 const VOLS = 'siyar-vols-' + TEXT_REV + '-' + VERSION;
 const ASSETS = [

@@ -86,8 +86,8 @@ Sync runs on the website app only. Google sign-in can't run from the single offl
 
 ## Siyar Aʿlām al-Nubalāʾ (`siyar/`)
 
-A second offline app at `…/siyar/`, in the same format as the Ikmāl index. It holds all 5,948 Siyar fact files
-(`siyar/data/siyar.json`, unchanged) and, for each one, al-Dhahabī's full entry in Arabic.
+A second offline app at `…/siyar/`, in the same format as the Ikmāl index. It holds 5,947 Siyar fact files
+(`siyar/data/siyar.json`; six corrections made on 6 Dec 2026, listed in `siyar/REVIEW-RESULTS.md`) and, for each one, al-Dhahabī's full entry in Arabic.
 
 - Full text: OpenITI `0748Dhahabi.SiyarAclamNubala.Shamela0010906-ara1` (Muʾassasat al-Risālah edition, ed.
   al-Arnaʾūṭ et al.), split by al-Dhahabī's entry numbers into `siyar/data/full/vol00.json` … `vol23.json`
@@ -95,6 +95,10 @@ A second offline app at `…/siyar/`, in the same format as the Ikmāl index. It
 - Rebuild: `python3 tools/build_siyar_full.py SOURCE.mARkdown siyar/data/siyar.json siyar/data/full REPORT_DIR`,
   then `python3 tools/verify_siyar_text.py SOURCE.mARkdown siyar/data/full` (checks every entry is verbatim).
 - `siyar/REVIEW.md` lists flagged matches and places where a fact file and the text may disagree. Nothing was changed.
+- `siyar/REVIEW-RESULTS.md` (6 Dec 2026) is the result of going through that list, and what was then changed: five death years
+  and the removal of a record that was not a separate person. The same changes are still to be made in the shared artifact.
+- The build folds a heading that is only a lead-in ("243 - أخوه:") into the entry it introduces, so the source text
+  (OpenITI `0750AH` on GitHub) still rebuilds to these files exactly.
 - Sentences the source splits at printed page breaks are re-joined into one paragraph (the page tag stays inline);
   the build does this, and `python3 tools/reflow_siyar_text.py siyar/data/full` applies it to existing files.
   Only line breaks change, so the verbatim check still holds.
