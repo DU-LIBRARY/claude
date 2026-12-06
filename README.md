@@ -96,7 +96,8 @@ A second offline app at `…/siyar/`, in the same format as the Ikmāl index. It
   then `python3 tools/verify_siyar_text.py SOURCE.mARkdown siyar/data/full` (checks every entry is verbatim).
 - `siyar/REVIEW.md` lists flagged matches and places where a fact file and the text may disagree. Nothing was changed.
 - `siyar/REVIEW-RESULTS.md` (6 Dec 2026) is the result of going through that list, and what was then changed: five death years
-  and the removal of a record that was not a separate person. The same changes are still to be made in the shared artifact.
+  and the removal of a record that was not a separate person. The fact files come from the claude.ai artifact
+  *Atlas of the Muḥaddithīn* (its `siyar.json`), which was given the same changes the same day, so the two files are identical again.
 - The build folds a heading that is only a lead-in ("243 - أخوه:") into the entry it introduces, so the source text
   (OpenITI `0750AH` on GitHub) still rebuilds to these files exactly.
 - Sentences the source splits at printed page breaks are re-joined into one paragraph (the page tag stays inline);
