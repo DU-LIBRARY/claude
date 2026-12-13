@@ -43,7 +43,7 @@
      Strips harakat (U+064B-065F, U+0670), tatweel, Quranic marks (U+06D6-06ED); folds alif forms,
      alif maqsura, ta marbuta and hamza carriers; Arabic-Indic digits become Latin; Latin loses accents. */
   const DIAC = /[ؐ-ًؚ-ٰٟـۖ-ۭ​-‏؜︀-️]/;
-  const FOLD = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ی': 'ي', 'ة': 'ه', 'ؤ': 'و', 'ئ': 'ي', 'ء': '', 'ک': 'ك', 'ﷺ': '', 'ʿ': '', 'ʾ': '', '’': '', '‘': '', "'": '' };
+  const FOLD = { 'أ': 'ا', 'إ': 'ا', 'آ': 'ا', 'ٱ': 'ا', 'ى': 'ي', 'ی': 'ي', 'ة': 'ه', 'ؤ': 'و', 'ئ': 'ي', 'ء': '', 'ک': 'ك', 'ہ': 'ه', 'ۂ': 'ه', 'ۃ': 'ه', 'ھ': 'ه', 'ﷺ': '', 'ʿ': '', 'ʾ': '', '’': '', '‘': '', "'": '' };
   function normChar(c) {
     if (DIAC.test(c)) return '';
     if (c in FOLD) return FOLD[c];
@@ -264,14 +264,15 @@
     filter: 'all', words: [], qn: '', num: null, hits: [],
     saved: new Set(store.get('saved', [])),
     mode: ['one', 'stack', 'side'].includes(store.get('mode', 'stack')) ? store.get('mode', 'stack') : 'stack',
-    tab: ['mirqat', 'tibi', 'lamaat'].includes(store.get('tab', 'mirqat')) ? store.get('tab', 'mirqat') : 'mirqat',
+    tab: ['mirqat', 'tibi', 'lamaat', 'mazahir'].includes(store.get('tab', 'mirqat')) ? store.get('tab', 'mirqat') : 'mirqat',
     fn: store.get('fn', '1') !== '0' && store.get('fn', true) !== false,
     size: Math.min(28, Math.max(15, parseInt(store.get('size', 19), 10) || 19)),
     cur: null, sideOK: false, collapsed: new Set()
   };
-  const KEYS = ['mirqat', 'tibi', 'lamaat'];
-  const AR_SHORT = { mirqat: 'مرقاة', tibi: 'الطيبي', lamaat: 'اللمعات' };
-  const EN_SHORT = { mirqat: 'Mirqāt', tibi: 'al-Ṭībī', lamaat: 'Lamaʿāt' };
+  const KEYS = ['mirqat', 'tibi', 'lamaat', 'mazahir'];
+  const AR_SHORT = { mirqat: 'مرقاة', tibi: 'الطيبي', lamaat: 'اللمعات', mazahir: 'مظاہر حق' };
+  const EN_SHORT = { mirqat: 'Mirqāt', tibi: 'al-Ṭībī', lamaat: 'Lamaʿāt', mazahir: 'Maẓāhir' };
+  const langOf = (c) => c.lang || 'ar';      // the Urdu commentary carries lang: 'ur'
   const q = $('q'), list = $('list');
 
   const isBab = (s) => s.kind === 'bab' && s.bab;
@@ -550,7 +551,7 @@
     if (nt) { const m = el('span', 'mk'); m.append(icon('note'), 'Note'); m.dataset.k = 'note'; tags.appendChild(m); }
     a.appendChild(tags);
     if (h.hit && h.hit.snip) {
-      const d = el('span', 'hit'); d.lang = 'ar';
+      const d = el('span', 'hit'); d.lang = h.hit.key === 'mazahir' ? 'ur' : 'ar';
       appendHL(d, h.hit.snip.text, h.hit.snip.words);
       d.appendChild(el('b', '', EN_SHORT[h.hit.key]));
       a.appendChild(d);
@@ -863,11 +864,12 @@
   }
   function buildCm(s, c) {
     const cm = el('article', 'cm'); cm.id = s.id + '-' + c.key; cm.dataset.key = c.key;
+    const lang = langOf(c); if (lang !== 'ar') cm.dataset.lang = lang;
     cm.dataset.open = String(!st.collapsed.has(c.key));
     const head = el('div', 'cm-h');
     const t = el('button', 'cm-t'); t.type = 'button';
     t.setAttribute('aria-expanded', String(!st.collapsed.has(c.key))); t.setAttribute('aria-controls', cm.id + '-body');
-    const h = el('h2'); const ar = el('span', 'cm-src', c.src); ar.lang = 'ar'; ar.dir = 'rtl';
+    const h = el('h2'); const ar = el('span', 'cm-src', c.src); ar.lang = lang; ar.dir = 'rtl';
     h.append(ar, el('span', 'cm-cite', c.cite)); t.append(h, icon('chev'));
     head.appendChild(t);
     const act = el('div', 'cm-act');
@@ -879,16 +881,16 @@
     const body = el('div', 'cm-body'); body.id = cm.id + '-body';
     const inner = el('div', 'cm-in');
     (c.editorial || []).forEach((p) => { const e = el('p', 'cm-ed'); renderRuns(e, p); inner.appendChild(e); });
-    const centered = new Set(c.centered || []);
+    const centered = new Set(c.centered || []), heads = new Set(c.heads || []);
     (c.paras || []).forEach((p, i) => {
-      const e = el('p', 'cm-p' + (centered.has(i) ? ' center' : '')); e.lang = 'ar'; e.dir = 'rtl';
+      const e = heads.has(i) ? el('h3', 'cm-sub') : el('p', 'cm-p' + (centered.has(i) ? ' center' : '')); e.lang = lang; e.dir = 'rtl';
       renderRuns(e, p, { words: st.words }); inner.appendChild(e);
     });
     if ((c.footnotes || []).length) {
       const aside = el('aside', 'notes'); aside.dir = 'rtl'; aside.setAttribute('aria-label', 'Footnotes: ' + EN_SHORT[c.key]);
       const ol = el('ol');
       c.footnotes.forEach((f) => {
-        const li = el('li'); li.id = f.id; li.lang = 'ar';
+        const li = el('li'); li.id = f.id; li.lang = lang;
         renderRuns(li, f.body, { words: st.words });
         const back = el('a', 'fnback', ' رجوع'); back.href = '#r-' + f.id; back.setAttribute('aria-label', 'Back to the text'); back.title = 'Back to the text';
         li.appendChild(back); ol.appendChild(li);
@@ -980,7 +982,7 @@
     s.commentaries.forEach((c) => {
       const b = el('button'); b.type = 'button'; b.setAttribute('role', 'tab'); b.dataset.v = c.key; b.id = 'tab-' + c.key;
       b.setAttribute('aria-controls', s.id + '-' + c.key); b.setAttribute('aria-selected', 'false');
-      const ar = el('span', 'ar', AR_SHORT[c.key]); ar.lang = 'ar'; ar.dir = 'rtl';
+      const ar = el('span', 'ar', AR_SHORT[c.key]); ar.lang = langOf(c); ar.dir = 'rtl';
       b.append(ar, el('small', '', EN_SHORT[c.key]));
       tl.appendChild(b);
     });
@@ -1016,7 +1018,9 @@
     const m = effectiveMode();
     rd.dataset.mode = m;
     const w = $('reader').clientWidth;
-    rd.style.setProperty('--cols', w >= 1200 ? 3 : 2);
+    // side by side: 2 columns, 3 from 1200px; four commentaries go 2 x 2 until there is room for all four
+    const nCm = main.querySelectorAll('.cm').length;
+    rd.style.setProperty('--cols', nCm >= 4 ? (w >= 1700 ? 4 : 2) : (w >= 1200 ? 3 : 2));
     rd.style.setProperty('--span3', w >= 1200 ? 'auto' : '1 / -1');
     const tw = main.querySelector('.tabs-wrap'); if (tw) tw.hidden = m !== 'one';
     main.querySelectorAll('.cm').forEach((cm) => {
@@ -1145,10 +1149,10 @@
     if (!h) return null;
     let id = resolveId(h);
     if (id) return { sid: id };
-    let m = h.match(/^(.+)-(mirqat|tibi|lamaat)$/);
+    let m = h.match(/^(.+)-(mirqat|tibi|lamaat|mazahir)$/);
     if (m && (id = resolveId(m[1]))) return { sid: id, key: m[2] };
-    m = h.match(/^(r-)?n-(.+)-([MTL])-(\d+)$/);
-    if (m && (id = resolveId(m[2]))) return { sid: id, key: { M: 'mirqat', T: 'tibi', L: 'lamaat' }[m[3]], fn: (m[1] || '') + 'n-' + id + '-' + m[3] + '-' + m[4] };
+    m = h.match(/^(r-)?n-(.+)-([MTLQ])-(\d+)$/);
+    if (m && (id = resolveId(m[2]))) return { sid: id, key: { M: 'mirqat', T: 'tibi', L: 'lamaat', Q: 'mazahir' }[m[3]], fn: (m[1] || '') + 'n-' + id + '-' + m[3] + '-' + m[4] };
     return null;
   }
   function go(hash, replace) {

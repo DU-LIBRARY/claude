@@ -46,13 +46,18 @@ KITAB = {
     'كتاب العتق': ('itq', 'Kitāb al-ʿItq', None),
 }
 
-# Article heading -> commentary key, the order commentaries are stored in, and the cite's work name.
-COMMENTARIES = [('mirqat', 'مرقاة المفاتيح', 'Mirqāt'),
-                ('tibi', 'شرح الطيبي', 'al-Ṭībī'),
-                ('lamaat', 'لمعات التنقيح', 'Lamaʿāt')]
-KEY_BY_SRC = {src: key for key, src, _ in COMMENTARIES}
-WORK_BY_KEY = {key: work for key, _, work in COMMENTARIES}
-KEY_ORDER = [key for key, _, _ in COMMENTARIES]
+# Article heading -> commentary key, the order commentaries are stored in, the cite's work name and
+# the language of the text. The three Arabic shurūḥ are required on every hadeeth; the Urdu one
+# (Maẓāhir-e-Ḥaqq) is stored when the page has it.
+COMMENTARIES = [('mirqat', 'مرقاة المفاتيح', 'Mirqāt', 'ar'),
+                ('tibi', 'شرح الطيبي', 'al-Ṭībī', 'ar'),
+                ('lamaat', 'لمعات التنقيح', 'Lamaʿāt', 'ar'),
+                ('mazahir', 'مظاہر حق', 'Maẓāhir-e-Ḥaqq', 'ur')]
+KEY_BY_SRC = {src: key for key, src, _, _ in COMMENTARIES}
+WORK_BY_KEY = {key: work for key, _, work, _ in COMMENTARIES}
+LANG_BY_KEY = {key: lang for key, _, _, lang in COMMENTARIES}
+KEY_ORDER = [key for key, _, _, _ in COMMENTARIES]
+REQUIRED_KEYS = [key for key, _, _, lang in COMMENTARIES if lang == 'ar']
 
 FASL = {1: ('الفصل الأول', 'al-Faṣl al-Awwal'),
         2: ('الفصل الثاني', 'al-Faṣl al-Thānī'),
@@ -353,8 +358,10 @@ def parse_article(art, sec_id, page):
     key = KEY_BY_SRC[src]
     ctx = f'{sec_id}/{key}'
     com = {'key': key, 'src': src}
+    lang = LANG_BY_KEY[key]
+    para_cls = 'ar' if lang == 'ar' else lang          # p.ar for the Arabic shurūḥ, p.ur for the Urdu one
     cite = None
-    paras, centered, editorial, footnotes, refs = [], [], [], [], []
+    paras, centered, heads, editorial, footnotes, refs = [], [], [], [], [], []
     for el in els[1:]:
         if el.tag == 'p' and el.has('src'):
             if cite is None:
@@ -364,7 +371,16 @@ def parse_article(art, sec_id, page):
                 if not ed:
                     raise Malformed(f'{ctx}: empty editorial line {el.where()}')
                 editorial.append(ed)
-        elif el.tag == 'p' and el.has('ar'):
+        elif el.tag == 'h4' and el.has('ur-h') and lang == 'ur':
+            # a sub-heading inside the Urdu commentary: stored as a paragraph, flagged in `heads`
+            if cite is None:
+                raise Malformed(f'{ctx}: heading before the citation line')
+            h = runs_of(el, {'b', 'rtl'}, ctx + ' heading')
+            if not h:
+                raise Malformed(f'{ctx}: empty heading {el.where()}')
+            heads.append(len(paras))
+            paras.append(h)
+        elif el.tag == 'p' and el.has(para_cls):
             if cite is None:
                 raise Malformed(f'{ctx}: paragraph before the citation line')
             p = runs_of(el, {'b', 'fn', 'rtl'}, ctx)
@@ -440,8 +456,14 @@ def parse_article(art, sec_id, page):
     if len(gradings) > 1:
         page.warn(f'{ctx}: more than one grading line; the first is used as the commentary grading')
     com.update(cite)
+    if heads and heads[-1] == len(paras) - 1:
+        page.warn(f'{ctx}: the commentary ends with a sub-heading that has no text under it')
+    if lang != 'ar':
+        com['lang'] = lang
     com.update({'paras': paras, 'centered': centered, 'editorial': editorial, 'footnotes': fns,
                 'refs': refs, 'grading': gradings[0] if gradings else None})
+    if lang != 'ar':
+        com['heads'] = heads
     return com
 
 
@@ -516,17 +538,18 @@ def parse_section(sec, state, book_id, page):
         raise Malformed(f'{sid}: unexpected {bad[0].where()} among the commentaries')
     coms = [parse_article(a, sid, page) for a in arts]
     keys = [c['key'] for c in coms]
-    # every hadeeth carries all three commentaries; an opening (of the book or of a bāb) may omit a
-    # commentator who has nothing on the title (al-Ṭībī on Bāb 3), but never repeat one
-    partial_ok = kind != 'hadeeth' and keys and len(set(keys)) == len(keys) and set(keys) <= set(KEY_ORDER)
-    if partial_ok and len(keys) < 3:
-        page.warn(f'{sid}: opening has {len(keys)} commentaries (no {", ".join(k for k in KEY_ORDER if k not in keys)})')
-    elif sorted(keys) != sorted(KEY_ORDER) or len(keys) != 3:
-        missing = [k for k in KEY_ORDER if k not in keys]
-        dup = sorted({k for k in keys if keys.count(k) > 1})
-        raise Malformed(f'{sid}: needs exactly 3 commentaries ({", ".join(KEY_ORDER)}); '
+    # every hadeeth carries the three Arabic commentaries; an opening (of the book or of a bāb) may
+    # omit a commentator who has nothing on the title (al-Ṭībī on Bāb 3). The Urdu commentary is
+    # optional everywhere. None may be repeated.
+    dup = sorted({k for k in keys if keys.count(k) > 1})
+    missing = [k for k in REQUIRED_KEYS if k not in keys]
+    if dup or not keys or (kind == 'hadeeth' and missing):
+        raise Malformed(f'{sid}: needs the 3 commentaries {", ".join(REQUIRED_KEYS)}'
+                        f' (and may add {", ".join(k for k in KEY_ORDER if k not in REQUIRED_KEYS)}); '
                         f'found {len(keys)}' + (f', missing {", ".join(missing)}' if missing else '')
                         + (f', duplicated {", ".join(dup)}' if dup else ''))
+    if missing:
+        page.warn(f'{sid}: opening has {len(keys)} commentaries (no {", ".join(missing)})')
     if keys != [k for k in KEY_ORDER if k in keys]:
         page.warn(f'{sid}: commentaries reordered from {keys}')
         coms.sort(key=lambda c: KEY_ORDER.index(c['key']))
@@ -663,7 +686,7 @@ def what_changed(old, new):
         if o is None:
             parts.append(f'commentaries.{c["key"]}')
             continue
-        for k in ('src', 'cite', 'paras', 'centered', 'editorial', 'footnotes', 'refs', 'grading'):
+        for k in ('src', 'cite', 'lang', 'paras', 'centered', 'heads', 'editorial', 'footnotes', 'refs', 'grading'):
             if k == 'cite':
                 if any(o.get(x) != c.get(x) for x in ('cite', 'work', 'vol', 'pages', 'pdf')):
                     parts.append(f'commentaries.{c["key"]}.cite')

@@ -26,7 +26,7 @@ sync = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(sync)
 
 WS = re.compile(r'[ \t\n\r\f]+')
-KEYS = {'مرقاة المفاتيح': 'mirqat', 'شرح الطيبي': 'tibi', 'لمعات التنقيح': 'lamaat'}
+KEYS = {'مرقاة المفاتيح': 'mirqat', 'شرح الطيبي': 'tibi', 'لمعات التنقيح': 'lamaat', 'مظاہر حق': 'mazahir'}
 
 
 def norm(s):
@@ -52,6 +52,7 @@ AR_DIGITS = str.maketrans('٠١٢٣٤٥٦٧٨٩', '0123456789')
 class RoundTripBase:
     """Mixed into one TestCase per fixture; everything is derived from the page, not hard-coded."""
     path = None
+    warnings = []                # what the parser is expected to warn about on this page
 
     @classmethod
     def setUpClass(cls):
@@ -81,7 +82,7 @@ class RoundTripBase:
         m = re.search(r'Up to hadeeth (\d+)', self.soup.select_one('p.sub').get_text())
         self.assertEqual(int(m[1]), nums[-1])
         self.assertEqual(self.gaps, [])
-        self.assertEqual(self.page.warnings, [])
+        self.assertEqual(self.page.warnings, self.warnings)
 
     def test_bab_and_fasl_assignment(self):
         """Independent walk of the page: h2 headings set faṣl or bāb, labels may name the faṣl."""
@@ -126,8 +127,12 @@ class RoundTripBase:
         for sec in self.secs:
             s = self.by_id[sec['id']]
             arts = sec.select('div.cols > article')
-            self.assertEqual(len(arts), 3)
-            self.assertEqual([c['key'] for c in s['commentaries']], ['mirqat', 'tibi', 'lamaat'])
+            # the three Arabic commentaries, then the Urdu one where the page has it
+            self.assertEqual([c['key'] for c in s['commentaries']], [KEYS[norm(a.h3.get_text())] for a in arts])
+            keys = [c['key'] for c in s['commentaries']]
+            self.assertEqual(keys, [k for k in ('mirqat', 'tibi', 'lamaat', 'mazahir') if k in keys])
+            if s['kind'] == 'hadeeth':          # an opening may lack a commentator; a hadeeth never does
+                self.assertEqual(keys[:3], ['mirqat', 'tibi', 'lamaat'])
             coms = {c['key']: c for c in s['commentaries']}
             for art in arts:
                 key = KEYS[norm(art.h3.get_text())]
@@ -144,13 +149,22 @@ class RoundTripBase:
                 for e, p in zip(c['editorial'], art.find_all('p', class_='src')[1:]):
                     self.assertEqual([r['t'] for r in e if r.get('rtl')],
                                      [x.get_text() for x in p.select('span[dir=rtl]')])
-                paras = art.find_all('p', class_='ar')
+                if key == 'mazahir':            # Urdu: p.ur paragraphs and h4.ur-h sub-headings, in page order
+                    paras = art.find_all(lambda t: (t.name == 'p' and 'ur' in (t.get('class') or []))
+                                         or (t.name == 'h4' and 'ur-h' in (t.get('class') or [])))
+                    self.assertEqual([i for i, p in enumerate(paras) if p.name == 'h4'], c['heads'], where)
+                    self.assertEqual(c['lang'], 'ur', where)
+                else:
+                    paras = art.find_all('p', class_='ar')
+                    self.assertNotIn('lang', c)
                 self.assertEqual([norm(p.get_text()) for p in paras], [text(p) for p in c['paras']], where)
                 self.assertEqual([i for i, p in enumerate(paras) if 'center' in (p.get('style') or '')],
                                  c['centered'], where)
                 # bold runs
                 for p, jp in zip(paras, c['paras']):
-                    self.assertEqual(nows(''.join(b.get_text() for b in p.find_all('b'))),
+                    # a footnote mark may sit inside the bold wording; it is stored as its own run
+                    self.assertEqual(nows(''.join(''.join(t for t in b.find_all(string=True) if not t.find_parent('sup'))
+                                                  for b in p.find_all('b'))),
                                      nows(''.join(r['t'] for r in jp if r.get('b'))), where)
                 # footnotes: none lost, all resolvable, bodies identical
                 sups = art.select('sup.fn')
@@ -212,7 +226,8 @@ class RoundTripBase:
 
     def test_footer_and_title(self):
         self.assertEqual(text(self.footer), norm(self.soup.footer.get_text()))
-        self.assertEqual(self.title, 'Mishkāt Kitāb al-Nikāḥ')
+        self.assertEqual(self.title, norm(self.soup.title.get_text()))
+        self.assertTrue(self.title.startswith('Mishkāt Kitāb al-Nikāḥ'))
 
     def test_segments_well_formed(self):
         def check(runs):
@@ -234,6 +249,19 @@ class RoundTripBase:
 @unittest.skipUnless(BeautifulSoup, 'bs4 not installed (test-only dependency)')
 class RoundTripFirstPage(RoundTripBase, unittest.TestCase):
     path = FIXTURES[0]
+
+
+@unittest.skipUnless(BeautifulSoup, 'bs4 not installed (test-only dependency)')
+class RoundTripLatestPage(RoundTripBase, unittest.TestCase):
+    """The page of the last sync: every section carries the Urdu commentary as well."""
+    path = FIXTURES[2]
+    # al-Ṭībī has nothing on the titles of these bābs
+    warnings = [f'b{k}: opening has 3 commentaries (no tibi)' for k in (3, 6, 12, 13, 15)]
+
+    def test_urdu_commentary_everywhere(self):
+        for s in self.sections:
+            self.assertEqual(s['commentaries'][-1]['key'], 'mazahir', s['id'])
+        self.assertGreater(sum(len(c['heads']) for s in self.sections for c in s['commentaries'] if c['key'] == 'mazahir'), 0)
 
 
 @unittest.skipUnless(BeautifulSoup, 'bs4 not installed (test-only dependency)')
@@ -479,7 +507,43 @@ class ToolRuns(unittest.TestCase):
         bad = re.sub(r'(<section class="h" id="h3083">.*?)<article><h3>لمعات التنقيح</h3>.*?</article>',
                      r'\1', HTML, count=1, flags=re.S)
         self.assertNotEqual(bad, HTML)
-        self.assert_rejected(bad, 'h3083: needs exactly 3 commentaries')
+        self.assert_rejected(bad, 'h3083: needs the 3 commentaries mirqat, tibi, lamaat')
+
+    # ---- the Urdu commentary (Maẓāhir-e-Ḥaqq): optional fourth article with its own markup
+    URDU = ('<article><h3>مظاہر حق</h3><p class="src" dir="ltr">Maẓāhir-e-Ḥaqq 3/243 · PDF p. 244</p>'
+            '<h4 class="ur-h" dir="rtl">عنوان</h4><p class="ur" dir="rtl">پہلا<sup class="fn">'
+            '<a href="#n-h3083-Q-1">۱</a></sup> پیرا۔</p><p class="ur" dir="rtl">دوسرا پیرا۔</p>'
+            '<aside class="notes ur-notes" dir="rtl"><ol><li id="n-h3083-Q-1">حاشیہ۔</li></ol></aside></article>')
+
+    def with_urdu(self, article):
+        out = re.sub(r'(<section class="h" id="h3083">.*?<article><h3>لمعات التنقيح</h3>.*?</article>)',
+                     lambda m: m.group(1) + article, HTML, count=1, flags=re.S)
+        self.assertNotEqual(out, HTML)
+        return out
+
+    def test_urdu_commentary_is_parsed(self):
+        _, sections, *_ = sync.parse_page(self.with_urdu(self.URDU))
+        s = next(x for x in sections if x['id'] == 'h3083')
+        self.assertEqual([c['key'] for c in s['commentaries']], ['mirqat', 'tibi', 'lamaat', 'mazahir'])
+        c = s['commentaries'][3]
+        self.assertEqual((c['lang'], c['work'], c['vol'], c['heads']), ('ur', 'Maẓāhir-e-Ḥaqq', 3, [0]))
+        self.assertEqual([text(p) for p in c['paras']], ['عنوان', 'پہلا۱ پیرا۔', 'دوسرا پیرا۔'])
+        self.assertEqual([(f['id'], f['mark'], text(f['body'])) for f in c['footnotes']], [('n-h3083-Q-1', '۱', 'حاشیہ۔')])
+        # the Arabic commentaries keep their shape: no lang or heads keys
+        self.assertTrue(all('lang' not in x and 'heads' not in x for x in s['commentaries'][:3]))
+        # and a section without the Urdu commentary still parses
+        self.assertEqual(len(next(x for x in SECTIONS if x['id'] == 'h3083')['commentaries']), 3)
+
+    def test_urdu_markup_only_in_the_urdu_commentary(self):
+        bad = re.sub(r'(<section class="h" id="h3083">.*?<article><h3>لمعات التنقيح</h3><p class="src"[^>]*>[^<]*</p>)',
+                     r'\1<p class="ur" dir="rtl">اردو</p>', HTML, count=1, flags=re.S)
+        self.assertNotEqual(bad, HTML)
+        self.assert_rejected(bad, 'h3083/lamaat: unexpected p.ur')
+        self.assert_rejected(self.with_urdu(self.URDU.replace('class="ur" dir="rtl">دوسرا', 'class="ar" dir="rtl">دوسرا')),
+                             'h3083/mazahir: unexpected p.ar')
+
+    def test_duplicate_urdu_commentary(self):
+        self.assert_rejected(self.with_urdu(self.URDU + self.URDU.replace('Q-1', 'Q-2')), 'duplicated mazahir')
 
     def test_empty_commentary_without_note(self):
         # "No comment on this hadeeth." makes an empty commentary legitimate; with no note at all it is broken

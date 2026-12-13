@@ -1,4 +1,4 @@
-const VERSION = 'mishkat-v1.9.0';
+const VERSION = 'mishkat-v1.10.0';
 /* Offline cache for the Mishkāt Commentary Reader.
    Bump VERSION whenever any file below changes so visitors receive the update. */
 const ASSETS = [
@@ -24,6 +24,8 @@ const ASSETS = [
   'fonts/amiri-arabic-700-normal.woff2',
   'fonts/noto-naskh-arabic-arabic-400-normal.woff2',
   'fonts/noto-naskh-arabic-arabic-700-normal.woff2',
+  'fonts/noto-nastaliq-urdu-arabic-400-normal.woff2',
+  'fonts/noto-nastaliq-urdu-arabic-700-normal.woff2',
   'fonts/amiri-latin-400-normal.woff2',
   'fonts/amiri-latin-700-normal.woff2',
   'fonts/noto-naskh-arabic-latin-400-normal.woff2',
