@@ -22,6 +22,8 @@
 @font-face{font-family:"Amiri";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
 @font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+08A0-08FF,U+200C-200F,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"Noto Nastaliq Urdu";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-nastaliq-urdu-arabic-400-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:"Noto Nastaliq Urdu";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/noto-nastaliq-urdu-arabic-700-normal.woff2) format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
 @font-face{font-family:"Amiri";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/amiri-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Amiri";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/amiri-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:"Noto Naskh Arabic";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-naskh-arabic-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -45,6 +47,7 @@
   --shadow:0 1px 2px rgb(20 40 30 / .06),0 8px 24px -12px rgb(20 40 30 / .18);
   --ar:"Noto Naskh Arabic","Amiri","Traditional Arabic","Geeza Pro",serif;
   --ar-display:"Amiri","Noto Naskh Arabic","Traditional Arabic","Geeza Pro",serif;
+  --ur:"Noto Nastaliq Urdu","Jameel Noori Nastaleeq","Noto Naskh Arabic","Amiri",serif;
   --ui:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Amiri",sans-serif;
   --ar-size:19px; --sidew:clamp(340px,30vw,420px);
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -79,6 +82,7 @@ a{color:var(--accent)}
 .skip{position:absolute;left:8px;top:-60px;z-index:60;background:var(--accent);color:var(--accent-ink);padding:8px 12px;border-radius:8px}
 .skip:focus{top:calc(var(--top) + 8px)}
 [lang=ar],.ar{font-family:var(--ar)}
+[lang=ur]{font-family:var(--ur)}
 
 /* ---------- shared controls ---------- */
 .icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--surface);cursor:pointer;color:var(--fg);transition:background .2s,border-color .2s,color .2s;flex:none;padding:0}
@@ -253,6 +257,16 @@ li.e.cur::before{content:"";position:absolute;inset-block:10px;left:-2px;width:3
 .cm-ed [dir=rtl]{font-family:var(--ar);font-size:1.15em}
 .cm-p{font-family:var(--ar);font-size:var(--ar-size);line-height:2.05;direction:rtl;text-align:right;margin:0 0 .75em;overflow-wrap:anywhere}
 .cm-p.center{text-align:center}
+/* the Urdu commentary: Nastaliq needs more line height and sits a little smaller than Naskh */
+.cm-p[lang=ur]{font-family:var(--ur);font-size:calc(var(--ar-size) * .92);line-height:2.5}
+.cm-sub{font-family:var(--ur);font-size:calc(var(--ar-size) * .98);line-height:2.3;font-weight:700;color:var(--accent);direction:rtl;text-align:right;margin:.9em 0 .2em}
+.cm-sub:first-child{margin-top:0}
+.cm-src[lang=ur]{font-family:var(--ur);font-size:18px;line-height:2}
+.seg.tabs button .ar[lang=ur]{font-family:var(--ur);font-size:14px;line-height:1.9}
+.cm[data-lang=ur] .notes{font-family:var(--ur);line-height:2.4}
+.cm[data-lang=ur] .notes ol{list-style-type:persian}
+.cm[data-lang=ur] .fn a{font-family:var(--ur)}
+.hit[lang=ur]{font-family:var(--ur);font-size:13.5px;line-height:2.2}
 .cm-p b{color:var(--accent);font-weight:700}
 .fn{font-family:var(--ar);line-height:0}
 .fn a{color:var(--accent);text-decoration:none;font:700 .8em var(--ar);padding:3px 2px;position:relative}

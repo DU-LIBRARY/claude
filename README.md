@@ -108,21 +108,21 @@ A second offline app at `…/siyar/`, in the same format as the Ikmāl index. It
 ## Mishkāt Commentary Reader (`mishkat/`)
 
 A third offline app at `…/mishkat/`, in the same format as the Ikmāl index. It holds the hadeeth of
-*Mishkāt al-Maṣābīḥ* with three commentaries side by side: *Mirqāt al-Mafātīḥ* (al-Qārī), *Sharḥ al-Ṭībī*
-and *Lamaʿāt al-Tanqīḥ* (ʿAbd al-Ḥaqq al-Dihlawī). It starts with Kitāb al-Nikāḥ: the opening of the book
-and hadeeth 3080–3092. The text comes from the shared claude.ai artifact
+*Mishkāt al-Maṣābīḥ* with four commentaries side by side: *Mirqāt al-Mafātīḥ* (al-Qārī), *Sharḥ al-Ṭībī*,
+*Lamaʿāt al-Tanqīḥ* (ʿAbd al-Ḥaqq al-Dihlawī) and, in Urdu, *Maẓāhir-e-Ḥaqq*. It holds Kitāb al-Nikāḥ: the opening
+of the book and hadeeth 3080–3381. The text comes from the shared claude.ai artifact
 [Mishkāt Kitāb al-Nikāḥ](https://claude.ai/artifact/QxF39U6v4PWEtE3JRJ8PvR) and is updated only when you ask for it.
 
 | | What it is | How to use it |
 |---|---|---|
 | **Installable app** | `mishkat/`: a Progressive Web App. Every file is cached on the first visit. | Open `https://du-library.github.io/claude/mishkat/` once, wait for **Ready offline ✓**, then **Install** (Chrome, Edge, Android) or **Share → Add to Home Screen** (iPhone, iPad). |
-| **Single file** | `dist/mishkat-offline.html` (about 0.8 MB). Fonts, data and scripts are all inside. | Copy it anywhere (USB stick, a phone's Files app) and open it. No server, no internet. Google note sync is the only thing missing. |
+| **Single file** | `dist/mishkat-offline.html` (about 4.5 MB). Fonts, data and scripts are all inside. | Copy it anywhere (USB stick, a phone's Files app) and open it. No server, no internet. Google note sync is the only thing missing. |
 
 Features:
 
 - Search in Arabic with or without tashkeel, or by hadeeth number (Latin or Arabic-Indic digits). Optional search inside the commentaries.
 - A jump-to menu and deep links: `…/mishkat/#h3081`, `#intro`, `#h3081-tibi` (one commentary).
-- Compare: one commentary at a time, all three stacked (each one folds), or side by side on wide screens (two or three columns).
+- Compare: one commentary at a time, all four stacked (each one folds), or side by side on wide screens (two columns, four on very wide ones).
 - Footnotes on or off. Footnote marks and notes jump to each other. Gradings, takhrīj lines, PDF page refs and editorial notes are kept as printed.
 - Arabic text size, light, dark or system theme, and a reading-progress bar.
 - My notes and stars per hadeeth, saved on the device first (IndexedDB plus a localStorage copy). Export and import a JSON backup.
@@ -132,7 +132,7 @@ Features:
   collection, under ids that start with `mishkat-`, so each app ignores the other's notes.
   Stars and settings stay on the device and in the backup.
 
-Fonts: Amiri, Noto Naskh Arabic and IBM Plex Sans (SIL Open Font License), bundled in `mishkat/fonts/`.
+Fonts: Amiri, Noto Naskh Arabic, Noto Nastaliq Urdu and IBM Plex Sans (SIL Open Font License), bundled in `mishkat/fonts/`.
 The app makes no request to any other site except Google sign-in, and only when you turn sync on.
 
 ### Updating from the artifact ("sync mishkat")
@@ -152,7 +152,7 @@ reads the `.webarchive` directly, takes the artifact's own frame and its version
 Safari's phone-number links (page ranges like "2256–2257" turned into `tel:` links).
 
 The script treats the page as data and never runs its scripts. It checks the shape (each hadeeth has its matn
-and all three commentaries, every footnote mark has its note, the numbers have no gaps) and stops without
+and the three Arabic commentaries, every footnote mark has its note, the numbers have no gaps) and stops without
 writing anything if the page is malformed. When content changed it writes `mishkat/data/`, bumps `VERSION`
 in `mishkat/sw.js` and rebuilds `dist/mishkat-offline.html`. When nothing changed it prints
 **Nothing to update.** and touches nothing. `--check` shows the diff without writing.

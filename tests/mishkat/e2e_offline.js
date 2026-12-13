@@ -147,18 +147,20 @@ async function run(browser, srv, vp, R) {
   await page.click('#mode button[data-v="stack"]');
   await page.waitForTimeout(250);
   shown = await page.locator('#rd .cm:not([hidden])').count();
-  R.check(`[${label}] compare Stacked shows three commentaries`, shown === 3, shown);
+  R.check(`[${label}] compare Stacked shows all four commentaries`, shown === 4, shown);
   if (wide) {
     await page.click('#mode button[data-v="side"]');
     await page.waitForTimeout(300);
     const mode = await page.getAttribute('#rd', 'data-mode');
     const xs = await page.evaluate(() => [...document.querySelectorAll('#rd .cm')].filter((c) => !c.hidden).map((c) => { const r = c.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width)]; }));
-    // CSS: 3 columns when the reader is >= 1200px wide, otherwise 2 columns with the third spanning the row.
+    // CSS: with four commentaries, 2 x 2 until the reader is >= 1700px wide, then four in a row.
+    // RTL: the first column is on the right.
     const readerW = await page.evaluate(() => document.getElementById('reader').clientWidth);
-    const expectThree = readerW >= 1200;
-    const sideBySide = xs.length === 3 && xs[0][1] === xs[1][1] && Math.abs(xs[1][0] - xs[0][0]) > 100 &&
-      (expectThree ? xs[2][1] === xs[0][1] : xs[2][1] > xs[0][1] && xs[2][2] > xs[0][2]); // RTL: first column is on the right
-    R.check(`[${label}] compare Side by side lays commentaries out as ${expectThree ? '3 columns' : '2 + 1 (reader ' + readerW + 'px)'}`, mode === 'side' && sideBySide, JSON.stringify(xs));
+    const expectFour = readerW >= 1700;
+    const sideBySide = xs.length === 4 && xs[0][1] === xs[1][1] && xs[0][0] - xs[1][0] > 100 &&
+      (expectFour ? xs[2][1] === xs[0][1] && xs[3][1] === xs[0][1] && xs[1][0] > xs[2][0] && xs[2][0] > xs[3][0]
+        : xs[2][1] > xs[0][1] && Math.abs(xs[2][1] - xs[3][1]) <= 2 && xs[2][0] === xs[0][0] && xs[3][0] === xs[1][0]);
+    R.check(`[${label}] compare Side by side lays commentaries out as ${expectFour ? '4 columns' : '2 x 2 (reader ' + readerW + 'px)'}`, mode === 'side' && sideBySide, JSON.stringify(xs));
     const ov = await overflow(page);
     R.check(`[${label}] no horizontal overflow in side-by-side`, ov.sw <= ov.iw, JSON.stringify(ov));
   } else {

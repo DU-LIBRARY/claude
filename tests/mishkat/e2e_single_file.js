@@ -76,7 +76,7 @@ async function run(browser, R, vp) {
   R.check(`[${label}] compare One`, (await page.locator('#rd .cm:not([hidden])').count()) === 1);
   await page.click('#mode button[data-v="stack"]');
   await page.waitForTimeout(200);
-  R.check(`[${label}] compare Stacked`, (await page.locator('#rd .cm:not([hidden])').count()) === 3);
+  R.check(`[${label}] compare Stacked`, (await page.locator('#rd .cm:not([hidden])').count()) === 4);
   if (vp.w >= 1000) {
     await page.click('#mode button[data-v="side"]');
     await page.waitForTimeout(250);

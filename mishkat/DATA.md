@@ -51,16 +51,19 @@ ever inserted with `innerHTML`.
   "label": "Hadeeth 3080 · al-Faṣl al-Awwal",   // the .num line as printed
   "matn": [ /* segments */ ],    // includes { "t": "[خ: ٥٠٦٦، م: ١٤٠٠]", "ref": true } runs
   "grading": [ "[٣٠٩٢] ضعيف لإرساله." ],      // every grading line found under any commentary (may be empty)
-  "commentaries": [              // a hadeeth always has all 3, in this order; an opening (intro or bāb) may omit a commentator with nothing on the title
+  "commentaries": [              // a hadeeth always has the 3 Arabic ones, in this order; an opening (intro or bāb) may omit a commentator with
+                                 // nothing on the title. The Urdu one ("mazahir") follows as the fourth when the page has it
     {
-      "key": "mirqat",           // "mirqat" | "tibi" | "lamaat"
+      "key": "mirqat",           // "mirqat" | "tibi" | "lamaat" | "mazahir" (Maẓāhir-e-Ḥaqq, Urdu)
+      "lang": "ur",              // only on the Urdu commentary; absent means Arabic
+      "heads": [ 0 ],            // only on the Urdu commentary: indices into paras that are sub-headings (may be [])
       "src": "مرقاة المفاتيح",   // the article heading
       "cite": "Mirqāt 6/237–238 · PDF p. 238–239",
       "work": "Mirqāt", "vol": 6, "pages": "237–238", "pdf": "238–239",
       "paras": [ [ /* segments */ ], … ],
       "centered": [ 2 ],                        // indices into paras printed centred (verse lines); usually []
       "editorial": [ [ /* segments */ ] ],      // extra .src lines, e.g. "Apparent misprints kept as printed: …"
-      "footnotes": [ { "id": "n-h3080-M-1", "mark": "١", "body": [ /* segments */ ] } ],
+      "footnotes": [ { "id": "n-h3080-M-1", "mark": "١", "body": [ /* segments */ ] } ],   // the letter is M, T, L or Q (Maẓāhir)
                                                 // ids unique across all books; the opening's are
                                                 // namespaced too: "n-intro-T-1" -> "n-nikah-intro-T-1"
       "refs": [ [ /* segments */ ] ],           // p.ref lines (takhrīj and gradings), in order
