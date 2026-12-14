@@ -1206,7 +1206,9 @@
     if (fresh) {
       if (!isWide()) main.focus({ preventScroll: true });
       window.scrollTo(0, 0);
+      if (resume && resume.id === s.id && !p.fn && !p.key) restorePlace(); else resume = null;
       animateIn(s, wasHome);
+      savePlace();
     }
     if (p.fn || p.key) {
       setTimeout(() => {
@@ -1235,6 +1237,54 @@
       M.animate([matnBox, ...parts], { opacity: [0, 1], y: [10, 0] }, { delay: M.stagger(0.05), duration: 0.35, ease: EASE });
     }
   }
+  /* ---------- resume: the app reopens on the section last read, at the same spot ----------
+     localStorage "mishkat-last" = { id, i, o | f }: the section, the first block still on screen (its index
+     among the reader's blocks) and where its top sat: o px below the top of the window, or f of its own
+     height above it. A block and not a pixel offset, so it survives a new text size or a turned phone. */
+  const PLACE_SEL = '.matn-top, .matn-ar, .cm-h, .cm-in > p, .cm-in > h3, .cm-refs > p, .notes li, .mynotes';
+  let resume = null, placeTimer = 0;
+  function savePlace() {
+    if (resume || !st.cur || !(isWide() || $('app').dataset.view === 'read')) return;
+    const rec = { id: st.cur };
+    if (window.scrollY > 4) {
+      const list = main.querySelectorAll(PLACE_SEL);
+      for (let i = 0; i < list.length; i++) {
+        const r = list[i].getBoundingClientRect();
+        if (r.height > 0 && r.bottom > 1) {
+          rec.i = i;
+          if (r.top >= 0) rec.o = Math.round(r.top); else rec.f = +(-r.top / r.height).toFixed(4);
+          break;
+        }
+      }
+    }
+    store.set('last', rec);
+  }
+  function restorePlace() {
+    if (!resume || resume.id !== st.cur || !(resume.i >= 0)) return;
+    const node = main.querySelectorAll(PLACE_SEL)[resume.i];
+    if (!node) return;
+    const r = node.getBoundingClientRect();
+    if (!r.height) return;
+    const want = resume.f > 0 ? -resume.f * r.height : (+resume.o || 0);
+    window.scrollTo(0, Math.max(0, window.scrollY + r.top - want));
+  }
+  /* the saved place from the last visit, when the app is opened without a link to somewhere else */
+  function startPlace() {
+    if (location.hash.length > 1) return;
+    const p = store.get('last', null), id = p && typeof p.id === 'string' ? resolveId(p.id) : null;
+    if (!id) return;
+    try { history.replaceState(null, '', '#' + id); } catch (e) { return; }
+    resume = { id, i: p.i, o: p.o, f: p.f };
+    // fonts and the entry animation still move the text a little: settle again, unless the reader has taken over
+    const done = () => { if (!resume) return; resume = null; ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((t) => window.removeEventListener(t, done)); };
+    ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach((t) => window.addEventListener(t, done, { passive: true }));
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(restorePlace);
+    setTimeout(() => { restorePlace(); done(); }, 900);
+  }
+  window.addEventListener('scroll', () => { clearTimeout(placeTimer); placeTimer = setTimeout(savePlace, 250); }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) savePlace(); });
+  window.addEventListener('pagehide', savePlace);
+
   window.addEventListener('hashchange', route);
   wideMQ.addEventListener('change', () => { route(); drawPattern(false); });
 
@@ -1608,6 +1658,7 @@
     migrateIds();
     runSearch(true);
     measureSide();
+    startPlace();
     route();
     onScroll();
     installBridge(); // only now: sync.js waits for window.IkmalNotes, and it must see loaded data and notes

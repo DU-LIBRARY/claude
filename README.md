@@ -122,6 +122,7 @@ Features:
 
 - Search in Arabic with or without tashkeel, or by hadeeth number (Latin or Arabic-Indic digits). Optional search inside the commentaries.
 - A jump-to menu and deep links: `…/mishkat/#h3081`, `#intro`, `#h3081-tibi` (one commentary).
+- Opens where you left off: the hadeeth you read last, at the same paragraph. A deep link still opens what it points to.
 - Compare: one commentary at a time, all four stacked (each one folds), or side by side on wide screens (two columns, four on very wide ones).
 - Footnotes on or off. Footnote marks and notes jump to each other. Gradings, takhrīj lines, PDF page refs and editorial notes are kept as printed.
 - Arabic text size, light, dark or system theme, and a reading-progress bar.

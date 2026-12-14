@@ -353,6 +353,42 @@ async function run(browser, srv, vp, R) {
   await ctx.close();
 }
 
+// Reopening the app with no link lands on the section last read, at the same paragraph.
+async function resumePass(browser, srv, R) {
+  console.log('\n== 390x800 resume pass ==');
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 800 } });
+  const page = await ctx.newPage();
+  const log = watch(page);
+  await page.goto(srv.base + '/mishkat/');
+  await waitReady(page);
+  R.check('[resume] a first visit opens the list', (await page.getAttribute('#app', 'data-view')) === 'home');
+  const sid = SECTIONS.find((s) => s.n === 3086).id;
+  await openRow(page, sid);
+  await page.waitForSelector('#app[data-view="read"]');
+  await page.waitForTimeout(600);
+  await page.mouse.wheel(0, 2400);
+  await page.waitForTimeout(600);
+  const probe = () => ({ y: window.scrollY, text: document.elementFromPoint(window.innerWidth / 2, 200).textContent.slice(0, 60) });
+  const before = await page.evaluate(probe);
+  await page.close();
+  const again = await ctx.newPage();
+  await again.goto(srv.base + '/mishkat/');
+  await again.waitForSelector('#app[data-view="read"]');
+  await again.waitForTimeout(1300);
+  const after = await again.evaluate(probe);
+  R.check('[resume] reopening lands on the hadeeth last read', (await again.evaluate(() => location.hash)) === '#' + sid);
+  R.check('[resume] at the same paragraph', before.y > 1000 && after.text === before.text && Math.abs(after.y - before.y) < 40, JSON.stringify({ before: before.y, after: after.y }));
+  await again.click('#back');
+  await again.waitForSelector('#app[data-view="home"]');
+  R.check('[resume] Back still leads to the list', (await again.evaluate(() => location.hash)) === '');
+  const link = await ctx.newPage();
+  await link.goto(srv.base + '/mishkat/#' + SECTIONS.find((s) => s.n === 3081).id);
+  await link.waitForSelector('#app[data-view="read"]');
+  R.check('[resume] a deep link wins over the saved place', (await link.textContent('#rt-num')).includes('3081'));
+  R.check('[resume] zero console/page errors', log.consoleErrors.length + log.pageErrors.length === 0, [...log.consoleErrors, ...log.pageErrors].join(' ; '));
+  await ctx.close();
+}
+
 async function overflow360(browser, srv, R) {
   console.log('\n== 360x740 overflow pass ==');
   const ctx = await browser.newContext({ viewport: { width: 360, height: 740 } });
@@ -379,6 +415,7 @@ async function overflow360(browser, srv, R) {
     await run(browser, srv, { w: 390, h: 844, label: 'phone' }, R);
     await run(browser, srv, { w: 1376, h: 1032, label: 'iPad 13 landscape' }, R);
     await overflow360(browser, srv, R);
+    await resumePass(browser, srv, R);
   } catch (e) {
     R.check('script ran to completion', false, e.stack.split('\n').slice(0, 3).join(' | '));
   } finally {
